@@ -5,17 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>FIRE EARN 🔥</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- =========================================================
+       MONETAG SCRIPT AREA:
+       এখানে আপনার Monetag SDK / Script বসাতে পারবেন।
+       উদাহরণ:
+       <script src="//libtl.com/sdk.js" data-zone="YOUR_MONETAG_ZONE_ID" data-sdk="show_YOUR_MONETAG_ZONE_ID"></script>
+       ========================================================= -->
+
   <style>
     :root {
-      --emerald: #10b981;
-      --emerald-dark: #047857;
-      --mint-bg: #ecfdf5;
+      --emerald-950: #022c22;
+      --emerald-800: #065f46;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --mint-bg: #f0fdf4;
       --surface: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --gold: #f59e0b;
-      --border: #d1fae5;
-      --shadow: 0 8px 24px rgba(4, 120, 87, 0.08);
+      --gold-dark: #d97706;
+      --border: #bbf7d0;
+      --lock-bg: #f1f5f9;
+      --shadow-sm: 0 4px 14px rgba(6, 95, 70, 0.06);
+      --shadow-md: 0 10px 28px rgba(6, 95, 70, 0.12);
     }
 
     * {
@@ -27,15 +41,16 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, var(--mint-bg) 0%, #f8fafc 100%);
+      background: linear-gradient(180deg, #dcfce7 0%, var(--mint-bg) 38%, #f8fafc 100%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 88px;
       overflow-x: hidden;
     }
 
+    /* Top Bar */
     .topbar {
-      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+      background: linear-gradient(135deg, var(--emerald-800) 0%, var(--emerald-500) 100%);
       color: #fff;
       padding: 14px 16px;
       display: flex;
@@ -44,30 +59,31 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 4px 14px rgba(4, 120, 87, 0.18);
+      box-shadow: 0 6px 20px rgba(6, 95, 70, 0.2);
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 18px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
     }
 
     .support-btn {
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.35);
       border-radius: 999px;
-      padding: 7px 12px;
+      padding: 7px 13px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      backdrop-filter: blur(6px);
     }
 
     .container {
@@ -82,67 +98,78 @@
 
     .screen.active {
       display: block;
+      animation: fadeSlide 0.25s ease;
     }
 
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Wallet Card */
     .wallet-card {
-      background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+      background: linear-gradient(135deg, var(--emerald-950) 0%, var(--emerald-800) 52%, var(--emerald-600) 100%);
       color: #fff;
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
       margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .wallet-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
-      opacity: 0.92;
+      font-size: 12px;
+      font-weight: 600;
+      color: #a7f3d0;
     }
 
     .balance-big {
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 900;
-      margin: 8px 0 12px;
+      margin: 8px 0 14px;
+      letter-spacing: 0.3px;
     }
 
     .wallet-actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
 
     .btn-gold {
-      background: #fbbf24;
-      color: #1e293b;
+      background: linear-gradient(135deg, #fbbf24, var(--gold-dark));
+      color: #0f172a;
       border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 14px;
+      padding: 11px 14px;
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
-      flex: 1;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
     }
 
     .btn-light-outline {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.14);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 12px;
-      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 14px;
+      padding: 11px 14px;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
-      flex: 1;
     }
 
+    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
+      border-radius: 20px;
+      padding: 15px;
       margin-bottom: 12px;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-sm);
     }
 
     .card-row {
@@ -150,6 +177,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+
+    .icon-badge-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--emerald-100);
+      color: var(--emerald-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .card-title {
@@ -162,89 +201,155 @@
     .card-sub {
       font-size: 12px;
       color: var(--muted);
+      line-height: 1.4;
     }
 
     .btn-primary {
-      background: var(--emerald);
+      background: linear-gradient(135deg, var(--emerald-600), var(--emerald-500));
       color: #fff;
       border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
+      border-radius: 13px;
+      padding: 10px 15px;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.24);
     }
 
     .btn-secondary {
       background: var(--mint-bg);
-      color: var(--emerald-dark);
-      border: 1px solid #a7f3d0;
-      border-radius: 12px;
-      padding: 10px 14px;
+      color: var(--emerald-800);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 15px;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
       white-space: nowrap;
     }
 
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Lock Banner */
+    .lock-note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .lock-note.unlocked {
+      background: var(--emerald-100);
+      border-color: #6ee7b7;
+      color: var(--emerald-800);
+    }
+
+    /* Task & Quiz Options */
     .task-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .task-box.locked {
+      background: var(--lock-bg);
+      border-color: #cbd5e1;
+    }
+
+    .task-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-800);
+    }
+
+    .question-text {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 8px 0 12px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
       margin-bottom: 12px;
+    }
+
+    .option-btn {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn.selected {
+      background: var(--emerald-100);
+      border-color: var(--emerald-600);
+      color: var(--emerald-800);
     }
 
     .input-box {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
       border: 1px solid #cbd5e1;
-      margin: 10px 0;
+      margin: 8px 0 12px;
       font-size: 14px;
+      background: #fff;
     }
 
-    .captcha-badge {
-      display: inline-block;
-      background: #f1f5f9;
-      border: 1px dashed #94a3b8;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      font-size: 16px;
-      margin-top: 6px;
-    }
-
+    /* Profile Stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 12px 0;
+      gap: 9px;
+      margin: 14px 0 8px;
     }
 
     .stat-box {
       background: var(--mint-bg);
-      border: 1px solid #a7f3d0;
-      border-radius: 14px;
-      padding: 12px 8px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 6px;
       text-align: center;
     }
 
     .stat-val {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
-      color: var(--emerald-dark);
+      color: var(--emerald-800);
       margin-bottom: 3px;
     }
 
     .stat-lbl {
       font-size: 11px;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
+    /* Bottom Nav (5 items, Profile at the end) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -253,10 +358,10 @@
       background: #ffffff;
       border-top: 1px solid #e2e8f0;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px;
       z-index: 40;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
     }
 
     .nav-btn {
@@ -266,19 +371,20 @@
       flex-direction: column;
       align-items: center;
       gap: 4px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
-      padding: 4px;
-      border-radius: 10px;
+      padding: 5px 2px;
+      border-radius: 12px;
     }
 
     .nav-btn.active {
-      color: var(--emerald-dark);
-      background: var(--mint-bg);
+      color: var(--emerald-800);
+      background: var(--emerald-100);
     }
 
+    /* Flower & Congratulations */
     .flower-layer {
       position: fixed;
       inset: 0;
@@ -295,14 +401,8 @@
     }
 
     @keyframes fallPetal {
-      0% {
-        transform: translateY(-20px) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(105vh) rotate(360deg);
-        opacity: 0.9;
-      }
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0.9; }
     }
 
     .congrats-banner {
@@ -310,7 +410,7 @@
       top: 72px;
       left: 50%;
       transform: translateX(-50%);
-      background: #065f46;
+      background: var(--emerald-800);
       color: #fff;
       border: 2px solid #fbbf24;
       padding: 10px 18px;
@@ -319,7 +419,7 @@
       font-size: 13px;
       z-index: 95;
       display: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
       white-space: nowrap;
     }
   </style>
@@ -329,6 +429,7 @@
   <div class="flower-layer" id="flowerLayer"></div>
   <div class="congrats-banner" id="congratsBanner">🎉 Congratulations! সঠিক উত্তর — বোনাস যুক্ত হয়েছে!</div>
 
+  <!-- Top Header -->
   <header class="topbar">
     <div class="brand">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -360,82 +461,113 @@
         </div>
       </div>
 
+      <!-- Ads Button Card (with Icon & Limit 10) -->
       <div class="card">
         <div class="card-row">
-          <div>
-            <div class="card-title">বিজ্ঞাপন দেখুন (Ads)</div>
-            <div class="card-sub">অ্যাড দেখে দ্রুত ছোট রিওয়ার্ড সংগ্রহ করুন</div>
+          <div style="display: flex; align-items: center; gap: 11px;">
+            <div class="icon-badge-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">বিজ্ঞাপন দেখুন (Monetag Ads)</div>
+              <div class="card-sub" id="home-ads-sub">আজকের লিমিট: 0 / 10 অ্যাড (+৳0.10)</div>
+            </div>
           </div>
-          <button class="btn-primary" onclick="watchAdReward()">অ্যাড দেখুন</button>
+          <button class="btn-primary" id="homeAdBtn" onclick="watchMonetagAd()">অ্যাড দেখুন</button>
         </div>
       </div>
 
+      <!-- Offerwall Button Card (with Icon) -->
       <div class="card">
         <div class="card-row">
-          <div>
-            <div class="card-title">FIRE EARN Offerwall</div>
-            <div class="card-sub">সার্ভে ও অফার সম্পন্ন করে আয় করুন</div>
+          <div style="display: flex; align-items: center; gap: 11px;">
+            <div class="icon-badge-box" style="background: #fef3c7; color: #b45309;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16.5 5.5 20.5l2-7L2 9h7l3-7z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="card-title">FIRE EARN Offerwall</div>
+              <div class="card-sub">সার্ভে ও অফার শেষ করে বেশি আয় করুন</div>
+            </div>
           </div>
           <button class="btn-secondary" onclick="startOfferwallTask()">খুলুন</button>
         </div>
       </div>
     </section>
 
-    <!-- 2. ALL TASKS SCREEN -->
+    <!-- 2. ALL TASKS SCREEN (Ads limit 10 -> unlocks Hard Math & Quiz, limit 20 each) -->
     <section id="screen-tasks" class="screen">
       <div class="card">
         <div class="card-title">সব কাজ (All Tasks)</div>
-        <div class="card-sub">আপনার পছন্দমতো টাস্ক সম্পন্ন করে আয় করুন</div>
+        <div class="card-sub">১০টি অ্যাড দেখলে হার্ড ম্যাথ ও কুইজ আনলক হবে। ম্যাথ ও কুইজ—প্রতিটির লিমিট ২০টি।</div>
       </div>
 
+      <div class="lock-note" id="unlockStatusBanner">
+        🔒 ১০টি অ্যাড দেখলে হার্ড ম্যাথ ও কুইজ টাস্ক আনলক হবে (দেখেছেন: <span id="adsCountText">0</span>/10)
+      </div>
+
+      <!-- Monetag Ad Task -->
       <div class="task-box">
-        <div class="card-row">
-          <div>
-            <div class="card-title">১. অফারওয়াল টাস্ক</div>
-            <div class="card-sub">অফারওয়াল পোর্টালে গিয়ে অফার শেষ করুন</div>
-          </div>
-          <button class="btn-primary" onclick="startOfferwallTask()">শুরু করুন</button>
+        <div class="task-meta">
+          <span>১. Monetag বিজ্ঞাপন (+৳0.10)</span>
+          <span id="taskAdCounter">0 / 10</span>
         </div>
+        <div class="card-sub" style="margin-bottom: 10px;">অ্যাড দেখে ব্যালেন্স বাড়ান এবং ম্যাথ/কুইজ আনলক করুন।</div>
+        <button class="btn-primary" id="taskAdBtn" onclick="watchMonetagAd()">অ্যাড দেখুন</button>
       </div>
 
-      <div class="task-box">
-        <div class="card-row">
-          <div>
-            <div class="card-title">২. অ্যাড দেখা (+৳0.50)</div>
-            <div class="card-sub">বিজ্ঞাপন দেখে বোনাস নিন</div>
-          </div>
-          <button class="btn-primary" onclick="watchAdReward()">দেখুন</button>
+      <!-- Hard Math Task (4 Options, Limit 20, Unlocked after 10 ads) -->
+      <div class="task-box locked" id="mathTaskBox">
+        <div class="task-meta">
+          <span>২. হার্ড ম্যাথ কুইজ (৪ অপশন)</span>
+          <span id="mathCounter">0 / 20</span>
         </div>
+        <div class="question-text" id="mathQuestionText">প্রশ্ন লোড হচ্ছে...</div>
+        <div class="options-grid" id="mathOptionsGrid"></div>
+        <button class="btn-primary" id="submitMathBtn" onclick="submitMathOption()" disabled>উত্তর সাবমিট করুন</button>
       </div>
 
-      <div class="task-box">
-        <div class="card-title">৩. ম্যাথ কুইজ (+৳0.50)</div>
-        <div class="card-sub" id="mathQuestion">প্রশ্ন: ১২ + ৮ = ?</div>
-        <input type="number" id="mathAnswer" class="input-box" placeholder="উত্তর লিখুন" />
-        <button class="btn-primary" onclick="checkMathQuiz()">উত্তর যাচাই করুন</button>
-      </div>
-
-      <div class="task-box">
-        <div class="card-title">৪. ক্যাপচা টাস্ক (+৳0.50)</div>
-        <div class="card-sub">নিচের কোডটি দেখে সঠিকভাবে টাইপ করুন:</div>
-        <div class="captcha-badge" id="captchaCode">FR842</div>
-        <input type="text" id="captchaInput" class="input-box" placeholder="ক্যাপচা কোড লিখুন" />
-        <button class="btn-primary" onclick="checkCaptcha()">সাবমিট করুন</button>
+      <!-- General Quiz Task (4 Options, Limit 20, Unlocked after 10 ads) -->
+      <div class="task-box locked" id="quizTaskBox">
+        <div class="task-meta">
+          <span>৩. সাধারণ কুইজ (৪ অপশন)</span>
+          <span id="quizCounter">0 / 20</span>
+        </div>
+        <div class="question-text" id="quizQuestionText">প্রশ্ন লোড হচ্ছে...</div>
+        <div class="options-grid" id="quizOptionsGrid"></div>
+        <button class="btn-primary" id="submitQuizBtn" onclick="submitQuizOption()" disabled>উত্তর সাবমিট করুন</button>
       </div>
     </section>
 
-    <!-- 3. WALLET SCREEN -->
+    <!-- 3. REFER SCREEN -->
+    <section id="screen-refer" class="screen">
+      <div class="card">
+        <div class="card-title">রেফার করে আয় করুন</div>
+        <div class="card-sub" style="margin-bottom: 12px;">
+          আপনার রেফার লিংক বন্ধুদের সাথে শেয়ার করুন এবং রেফার বোনাস সংগ্রহ করুন।
+        </div>
+        <input type="text" id="referralLinkInput" class="input-box" readonly />
+        <button class="btn-primary" style="width: 100%;" onclick="copyReferralLink()">রেফার লিংক কপি করুন</button>
+      </div>
+    </section>
+
+    <!-- 4. WALLET SCREEN -->
     <section id="screen-wallet" class="screen">
       <div class="card">
         <div class="card-title">ওয়ালেট ও উইথড্র</div>
-        <div class="card-sub" style="margin-bottom: 10px;">বর্তমান ব্যালেন্স: <strong id="wallet-balance">৳0.00</strong></div>
+        <div class="card-sub" style="margin-bottom: 10px;">
+          বর্তমান ব্যালেন্স: <strong id="wallet-balance">৳0.00</strong> • ন্যূনতম উইথড্র: <strong id="min-withdraw-text">৳100</strong>
+        </div>
         <input type="text" id="withdrawNumber" class="input-box" placeholder="বিকাশ / নগদ নম্বর লিখুন" />
-        <input type="number" id="withdrawAmount" class="input-box" placeholder="টাকার পরিমাণ (ন্যূনতম ৳50)" />
+        <input type="number" id="withdrawAmount" class="input-box" placeholder="টাকার পরিমাণ লিখুন" />
         <button class="btn-primary" style="width: 100%;" onclick="requestWithdraw()">উইথড্র রিকোয়েস্ট পাঠান</button>
       </div>
     </section>
 
-    <!-- 4. PROFILE SCREEN -->
+    <!-- 5. PROFILE SCREEN (Last item in bottom nav) -->
     <section id="screen-profile" class="screen">
       <div class="card">
         <div class="card-title" id="profile-name">Telegram User</div>
@@ -464,24 +596,35 @@
 
   </main>
 
+  <!-- Bottom Navigation (Profile is placed last) -->
   <nav class="bottom-nav">
     <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
       </svg>
       হোম
     </button>
 
     <button class="nav-btn" id="nav-tasks" onclick="switchTab('tasks')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <rect x="4" y="4" width="16" height="16" rx="2"/>
         <path d="M8 12l2.5 2.5L16 9"/>
       </svg>
       সব কাজ
     </button>
 
+    <button class="nav-btn" id="nav-refer" onclick="switchTab('refer')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+      রেফার
+    </button>
+
     <button class="nav-btn" id="nav-wallet" onclick="switchTab('wallet')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <rect x="2" y="6" width="20" height="13" rx="2"/>
         <path d="M16 12h6v4h-6a2 2 0 0 1 0-4z"/>
       </svg>
@@ -489,7 +632,7 @@
     </button>
 
     <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="8" r="4"/>
         <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/>
       </svg>
@@ -501,8 +644,23 @@
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) tg.expand();
 
+    // =========================================================
+    // CONFIG (আপনার প্রয়োজনমতো ভ্যালু পরিবর্তন করতে পারবেন)
+    // =========================================================
     const OFFERWALL_HOSTED_URL = "https://offerwall.ad/wall/d38099c4261ae0ea336a4b82aca80179?uid=VISITOR_ID";
     const SUPPORT_URL = "https://t.me/your_support_link";
+    const BOT_USERNAME = "your_bot_username";
+
+    const AD_LIMIT = 10;
+    const UNLOCK_AT_ADS = 10;
+    const TASK_LIMIT = 20;
+    const MIN_WITHDRAW = 100;
+
+    const AD_REWARD = 0.10;
+    const MATH_REWARD = 0.30;
+    const QUIZ_REWARD = 0.30;
+
+    const MONETAG_FN_NAME = null;
 
     const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
     const currentUserId = tgUser ? String(tgUser.id) : (localStorage.getItem("fire_uid") || ("USER_" + Date.now()));
@@ -512,44 +670,189 @@
       ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ")
       : "FIRE EARN User";
 
-    let state = JSON.parse(localStorage.getItem("fire_earn_state")) || {
+    let state = JSON.parse(localStorage.getItem("fire_earn_v2_state")) || {
       balance: 0,
       dailyEarn: 0,
       totalEarn: 0,
-      totalWithdraw: 0
+      totalWithdraw: 0,
+      adsWatched: 0,
+      mathCompleted: 0,
+      quizCompleted: 0
     };
 
-    let mathA = 12, mathB = 8;
-    let currentCaptcha = "FR842";
+    const quizBank = [
+      {
+        q: "বাংলাদেশের জাতীয় ফুল কোনটি?",
+        options: ["শাপলা", "গোলাপ", "পদ্ম", "রজনীগন্ধা"],
+        answer: "শাপলা"
+      },
+      {
+        q: "পৃথিবীর সবচেয়ে বড় মহাসাগর কোনটি?",
+        options: ["আটলান্টিক", "প্রশান্ত", "ভারত", "আর্কটিক"],
+        answer: "প্রশান্ত"
+      },
+      {
+        q: "১ কিলোগ্রামে কত গ্রাম থাকে?",
+        options: ["১০০ গ্রাম", "৫০০ গ্রাম", "১০০০ গ্রাম", "২০০০ গ্রাম"],
+        answer: "১০০০ গ্রাম"
+      },
+      {
+        q: "সূর্যের সবচেয়ে কাছের গ্রহ কোনটি?",
+        options: ["মঙ্গল", "বুধ", "শুক্র", "শনি"],
+        answer: "বুধ"
+      },
+      {
+        q: "একটি ত্রিভুজের তিনটি কোণের সমষ্টি কত ডিগ্রি?",
+        options: ["৯০°", "১২০°", "১৮০°", "৩৬০°"],
+        answer: "১৮০°"
+      }
+    ];
 
-    function generateMath() {
-      mathA = Math.floor(Math.random() * 15) + 5;
-      mathB = Math.floor(Math.random() * 15) + 2;
-      document.getElementById("mathQuestion").textContent = `প্রশ্ন: ${mathA} + ${mathB} = ?`;
-      document.getElementById("mathAnswer").value = "";
+    let currentMath = null;
+    let selectedMathOption = null;
+
+    let currentQuiz = null;
+    let selectedQuizOption = null;
+
+    function generateHardMath() {
+      const a = Math.floor(Math.random() * 18) + 12;
+      const b = Math.floor(Math.random() * 9) + 4;
+      const c = Math.floor(Math.random() * 25) + 10;
+      const mode = Math.floor(Math.random() * 2);
+
+      let questionStr = "";
+      let correctAns = 0;
+
+      if (mode === 0) {
+        questionStr = `(${a} × ${b}) + ${c} = ?`;
+        correctAns = (a * b) + c;
+      } else {
+        questionStr = `(${a} × ${b}) - ${c} = ?`;
+        correctAns = (a * b) - c;
+      }
+
+      const choices = new Set([correctAns]);
+      while (choices.size < 4) {
+        const offset = Math.floor(Math.random() * 19) - 9;
+        const candidate = correctAns + (offset === 0 ? 7 : offset);
+        choices.add(candidate);
+      }
+
+      currentMath = {
+        question: questionStr,
+        answer: correctAns,
+        options: Array.from(choices).sort(() => Math.random() - 0.5)
+      };
+      selectedMathOption = null;
+      renderMathQuestion();
     }
 
-    function generateCaptcha() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let code = "";
-      for (let i = 0; i < 6; i++) {
-        code += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      currentCaptcha = code;
-      document.getElementById("captchaCode").textContent = currentCaptcha;
-      document.getElementById("captchaInput").value = "";
+    function renderMathQuestion() {
+      const isUnlocked = state.adsWatched >= UNLOCK_AT_ADS;
+      const isLimitReached = state.mathCompleted >= TASK_LIMIT;
+
+      document.getElementById("mathQuestionText").textContent = `প্রশ্ন: ${currentMath.question}`;
+      const grid = document.getElementById("mathOptionsGrid");
+      grid.innerHTML = "";
+
+      currentMath.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (selectedMathOption === opt ? " selected" : "");
+        btn.textContent = String(opt);
+        btn.disabled = !isUnlocked || isLimitReached;
+        btn.onclick = () => {
+          selectedMathOption = opt;
+          renderMathQuestion();
+        };
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("submitMathBtn").disabled = !isUnlocked || isLimitReached || selectedMathOption === null;
+    }
+
+    function generateQuiz() {
+      const item = quizBank[Math.floor(Math.random() * quizBank.length)];
+      currentQuiz = {
+        question: item.q,
+        answer: item.answer,
+        options: [...item.options].sort(() => Math.random() - 0.5)
+      };
+      selectedQuizOption = null;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const isUnlocked = state.adsWatched >= UNLOCK_AT_ADS;
+      const isLimitReached = state.quizCompleted >= TASK_LIMIT;
+
+      document.getElementById("quizQuestionText").textContent = `প্রশ্ন: ${currentQuiz.question}`;
+      const grid = document.getElementById("quizOptionsGrid");
+      grid.innerHTML = "";
+
+      currentQuiz.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (selectedQuizOption === opt ? " selected" : "");
+        btn.textContent = opt;
+        btn.disabled = !isUnlocked || isLimitReached;
+        btn.onclick = () => {
+          selectedQuizOption = opt;
+          renderQuizQuestion();
+        };
+        grid.appendChild(btn);
+      });
+
+      document.getElementById("submitQuizBtn").disabled = !isUnlocked || isLimitReached || selectedQuizOption === null;
     }
 
     function saveAndRender() {
-      localStorage.setItem("fire_earn_state", JSON.stringify(state));
+      localStorage.setItem("fire_earn_v2_state", JSON.stringify(state));
+
       document.getElementById("home-balance").textContent = `৳${state.balance.toFixed(2)}`;
       document.getElementById("wallet-balance").textContent = `৳${state.balance.toFixed(2)}`;
+      document.getElementById("min-withdraw-text").textContent = `৳${MIN_WITHDRAW}`;
       document.getElementById("home-daily-badge").textContent = `আজকের আয়: ৳${state.dailyEarn.toFixed(2)}`;
+
       document.getElementById("stat-daily").textContent = `৳${state.dailyEarn.toFixed(2)}`;
       document.getElementById("stat-total-earn").textContent = `৳${state.totalEarn.toFixed(2)}`;
       document.getElementById("stat-total-withdraw").textContent = `৳${state.totalWithdraw.toFixed(2)}`;
       document.getElementById("profile-name").textContent = userName;
       document.getElementById("profile-id").textContent = `User ID: ${currentUserId}`;
+
+      document.getElementById("home-ads-sub").textContent = `আজকের লিমিট: ${state.adsWatched} / ${AD_LIMIT} অ্যাড (+৳${AD_REWARD.toFixed(2)})`;
+      document.getElementById("taskAdCounter").textContent = `${state.adsWatched} / ${AD_LIMIT}`;
+      document.getElementById("adsCountText").textContent = String(state.adsWatched);
+
+      const adLimitReached = state.adsWatched >= AD_LIMIT;
+      document.getElementById("homeAdBtn").disabled = adLimitReached;
+      document.getElementById("taskAdBtn").disabled = adLimitReached;
+
+      const unlocked = state.adsWatched >= UNLOCK_AT_ADS;
+      const banner = document.getElementById("unlockStatusBanner");
+      const mathBox = document.getElementById("mathTaskBox");
+      const quizBox = document.getElementById("quizTaskBox");
+
+      if (unlocked) {
+        banner.className = "lock-note unlocked";
+        banner.textContent = "🔓 ১০টি অ্যাড সম্পন্ন! হার্ড ম্যাথ ও কুইজ টাস্ক আনলক হয়েছে।";
+        mathBox.classList.remove("locked");
+        quizBox.classList.remove("locked");
+      } else {
+        banner.className = "lock-note";
+        banner.innerHTML = `🔒 ১০টি অ্যাড দেখলে হার্ড ম্যাথ ও কুইজ টাস্ক আনলক হবে (দেখেছেন: <span id="adsCountText">${state.adsWatched}</span>/10)`;
+        mathBox.classList.add("locked");
+        quizBox.classList.add("locked");
+      }
+
+      document.getElementById("mathCounter").textContent = `${state.mathCompleted} / ${TASK_LIMIT}`;
+      document.getElementById("quizCounter").textContent = `${state.quizCompleted} / ${TASK_LIMIT}`;
+
+      document.getElementById("referralLinkInput").value =
+        `https://t.me/${BOT_USERNAME}?start=ref_${encodeURIComponent(currentUserId)}`;
+
+      renderMathQuestion();
+      renderQuizQuestion();
     }
 
     function switchTab(tabName) {
@@ -618,39 +921,79 @@
       triggerFlowerCelebration();
     }
 
-    function watchAdReward() {
-      alert("বিজ্ঞাপন লোড হচ্ছে... অ্যাড দেখা সম্পন্ন হলে রিওয়ার্ড পাবেন।");
-      setTimeout(() => {
-        addReward(0.5);
-      }, 1200);
-    }
+    function watchMonetagAd() {
+      if (state.adsWatched >= AD_LIMIT) {
+        alert("আজকের ১০টি অ্যাড দেখার লিমিট শেষ হয়েছে।");
+        return;
+      }
 
-    function checkMathQuiz() {
-      const ans = Number(document.getElementById("mathAnswer").value);
-      if (ans === mathA + mathB) {
-        addReward(0.5);
-        generateMath();
+      const completeAdStep = () => {
+        state.adsWatched += 1;
+        addReward(AD_REWARD);
+      };
+
+      if (MONETAG_FN_NAME && typeof window[MONETAG_FN_NAME] === "function") {
+        window[MONETAG_FN_NAME]()
+          .then(completeAdStep)
+          .catch(() => alert("এই মুহূর্তে Monetag অ্যাড লোড হয়নি, আবার চেষ্টা করুন।"));
       } else {
-        alert("উত্তর সঠিক হয়নি, আবার চেষ্টা করুন।");
+        completeAdStep();
       }
     }
 
-    function checkCaptcha() {
-      const val = document.getElementById("captchaInput").value.trim().toUpperCase();
-      if (val === currentCaptcha) {
-        addReward(0.5);
-        generateCaptcha();
-      } else {
-        alert("ক্যাপচা কোড মেলেনি, আবার চেষ্টা করুন।");
+    function submitMathOption() {
+      if (state.adsWatched < UNLOCK_AT_ADS) {
+        alert("আগে ১০টি অ্যাড দেখুন, তারপর ম্যাথ কুইজ আনলক হবে।");
+        return;
       }
+      if (state.mathCompleted >= TASK_LIMIT) {
+        alert("ম্যাথ কুইজের ২০টি লিমিট শেষ হয়েছে।");
+        return;
+      }
+      if (selectedMathOption === null) return;
+
+      if (Number(selectedMathOption) === Number(currentMath.answer)) {
+        state.mathCompleted += 1;
+        addReward(MATH_REWARD);
+        generateHardMath();
+      } else {
+        alert("সঠিক উত্তর হয়নি, অন্য অপশন বেছে চেষ্টা করুন।");
+      }
+    }
+
+    function submitQuizOption() {
+      if (state.adsWatched < UNLOCK_AT_ADS) {
+        alert("আগে ১০টি অ্যাড দেখুন, তারপর কুইজ আনলক হবে।");
+        return;
+      }
+      if (state.quizCompleted >= TASK_LIMIT) {
+        alert("কুইজের ২০টি লিমিট শেষ হয়েছে।");
+        return;
+      }
+      if (selectedQuizOption === null) return;
+
+      if (selectedQuizOption === currentQuiz.answer) {
+        state.quizCompleted += 1;
+        addReward(QUIZ_REWARD);
+        generateQuiz();
+      } else {
+        alert("সঠিক উত্তর হয়নি, অন্য অপশন বেছে চেষ্টা করুন।");
+      }
+    }
+
+    function copyReferralLink() {
+      const input = document.getElementById("referralLinkInput");
+      input.select();
+      navigator.clipboard?.writeText(input.value);
+      alert("রেফার লিংক কপি হয়েছে!");
     }
 
     function requestWithdraw() {
       const num = document.getElementById("withdrawNumber").value.trim();
       const amt = Number(document.getElementById("withdrawAmount").value);
 
-      if (!num || amt < 50) {
-        alert("সঠিক নম্বর এবং কমপক্ষে ৳50 লিখুন।");
+      if (!num || amt < MIN_WITHDRAW) {
+        alert(`সঠিক নম্বর এবং কমপক্ষে ৳${MIN_WITHDRAW} লিখুন।`);
         return;
       }
       if (amt > state.balance) {
@@ -666,9 +1009,9 @@
       alert("উইথড্র রিকোয়েস্ট জমা হয়েছে। যাচাই শেষে পেমেন্ট পাঠানো হবে।");
     }
 
-    generateMath();
-    generateCaptcha();
+    generateHardMath();
+    generateQuiz();
     saveAndRender();
   </script>
 </body>
-        </html>
+  </html>
